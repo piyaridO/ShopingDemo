@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "web-shoping",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-27",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "83c9053cf33c4bd189ea72492a1a67e3"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "R2_BUCKET",
+      "bucket_name": "shoping-storage"
+    }
+  ],
+  "vars": {
+    "R2_BUCKET_NAME": "shoping-storage",
+    "R2_PUBLIC_URL": "https://pub-dd23455ce63446798508670461176dc8.r2.dev",
+    "ADMIN_SEED_EMAIL": "admin@admin.com",
+    "ADMIN_SEED_NAME": "ชื่อผู้ดูแลระบบใหม่"
+  }
+}
